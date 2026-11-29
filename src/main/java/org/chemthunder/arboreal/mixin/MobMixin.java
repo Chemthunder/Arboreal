@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
  * @author Chemthunder
  */
 @Mixin(value = Mob.class)
-public abstract class MobEntityMixin {
+public abstract class MobMixin {
     @ModifyReturnValue(method = "getTarget", at = @At(value = "RETURN"))
     private LivingEntity arboreal$MobEntityGetTargetCallback(LivingEntity original) {
         return MobEntityGetTargetCallback.EVENT.invoker().getTarget((Mob) (Object) this, original);

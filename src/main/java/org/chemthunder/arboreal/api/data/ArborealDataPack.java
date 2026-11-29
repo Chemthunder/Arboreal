@@ -25,6 +25,9 @@ import org.chemthunder.arboreal.api.data.server.ArborealTagWidener;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+/**
+ * A builder-based form of data generation, allowing for an entire mod's data generation to be created in one class.
+ */
 @SuppressWarnings("unused")
 public class ArborealDataPack {
     private final FabricDataGenerator.Pack datapack;

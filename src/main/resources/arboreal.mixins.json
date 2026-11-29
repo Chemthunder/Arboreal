@@ -3,11 +3,11 @@
   "package": "org.chemthunder.arboreal.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ConsumableComponentMixin",
+    "ConsumableMixin",
     "EntityMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
-    "MobEntityMixin"
+    "MobMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -17,6 +17,6 @@
   },
   "client": [
     "client.LivingEntityRendererMixin",
-    "client.MinecraftClientMixin"
+    "client.MinecraftMixin"
   ]
 }

@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /**
  * @author Chemthunder
  */
-@Mixin(value = net.minecraft.world.entity.Entity.class)
+@Mixin(value = Entity.class)
 public abstract class EntityMixin {
     @Inject(method = "killedEntity", at = @At(value = "HEAD"))
     private void arboreal$WorldInteractionCallbacks$OnKilledOther(ServerLevel level, LivingEntity entity, DamageSource source, CallbackInfoReturnable<Boolean> cir) {

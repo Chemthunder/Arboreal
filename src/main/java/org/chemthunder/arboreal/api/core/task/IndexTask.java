@@ -25,6 +25,10 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
+ * A much more unstable version of the <code>RegisterTask</code>, allowing for the registration of all kinds of objects from within one task.
+ *
+ * <p>This utility is extremely experimental, and may be removed.</p>
+ *
  * @author Chemthunder
  */
 @ApiStatus.Experimental

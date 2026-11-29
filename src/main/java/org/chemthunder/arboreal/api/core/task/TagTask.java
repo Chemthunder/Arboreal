@@ -9,19 +9,24 @@ import org.chemthunder.arboreal.api.core.Arboreal;
 import org.chemthunder.arboreal.api.core.ArborealTask;
 
 /**
+ * Used to create new instances of <code>TagKey</code>s.
+ *
+ * @param registry The <code>Registry</code> of the created <code>TagKey</code>s.
+ *
+ * @param <T> The type of the created <code>TagKey</code>s.
+ *
  * @author Chemthunder
  */
 @SuppressWarnings("unused")
-public class TagTask<T> implements ArborealTask {
-    public final ResourceKey<Registry<T>> registry;
+public record TagTask<T>(ResourceKey<Registry<T>> registry, Arboreal arboreal) implements ArborealTask {
 
-    public final Arboreal arboreal;
-
-    public TagTask(ResourceKey<Registry<T>> registry, Arboreal arboreal) {
-        this.registry = registry;
-        this.arboreal = arboreal;
-    }
-
+    /**
+     * Creates a new <code>TagKey</code>.
+     *
+     * @param name The string id of the <code>TagKey</code>. Must be in lowercase, with no spaces.
+     *
+     * @return The newly created <code>TagKey</code>.
+     */
     public TagKey<T> create(String name) {
         return TagKey.create(this.registry, this.arboreal.id(name));
     }

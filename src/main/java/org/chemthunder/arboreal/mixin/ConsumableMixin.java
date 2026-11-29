@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = Consumable.class)
-public abstract class ConsumableComponentMixin {
+public abstract class ConsumableMixin {
     @WrapOperation(
             method = "emitParticlesAndSounds",
             at = @At(

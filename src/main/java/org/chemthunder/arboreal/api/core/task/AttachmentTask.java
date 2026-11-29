@@ -10,12 +10,25 @@ import org.chemthunder.arboreal.api.core.ArborealTask;
 import java.util.function.Consumer;
 
 /**
+ * Used to provide an already created method to register <code>AttachmentType</code>s.
+ *
  * @author Chemthunder
  */
 @SuppressWarnings("unused")
 public record AttachmentTask(Arboreal arboreal) implements ArborealTask {
 
-    public <T> AttachmentType<T> register(String name, Consumer<AttachmentRegistry.Builder<T>> consumer) {
+    /**
+     * Creates a new <code>AttachmentType</code>.
+     *
+     * @param name The string id of the <code>AttachmentType</code>. Must be in lowercase, with no spaces.
+     *
+     * @param consumer The building function of the <code>AttachmentType</code>.
+     *
+     * @return The newly created <code>AttachmentType</code>.
+     *
+     * @param <T> The type of the value to be held in the <code>AttachmentType</code>.
+     */
+    public <T> AttachmentType<T> create(String name, Consumer<AttachmentRegistry.Builder<T>> consumer) {
         return AttachmentRegistry.create(this.arboreal.id(name), consumer);
     }
 

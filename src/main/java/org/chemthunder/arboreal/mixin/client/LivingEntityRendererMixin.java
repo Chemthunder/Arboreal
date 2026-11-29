@@ -28,7 +28,7 @@ public abstract class LivingEntityRendererMixin<T extends LivingEntity, S extend
                     value = "TAIL"
             )
     )
-    private void arboreal$UpdateRenderStateCallback(T entity, S state, float f, CallbackInfo ci) {
+    private void arboreal$UpdateRenderStateCallback(T entity, S state, float partialTicks, CallbackInfo ci) {
         UpdateRenderStateCallback.EVENT.invoker().updateRenderState(entity, state);
     }
 }

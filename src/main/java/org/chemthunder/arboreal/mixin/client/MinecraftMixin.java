@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.At;
  */
 @Environment(EnvType.CLIENT)
 @Mixin(value = Minecraft.class)
-public abstract class MinecraftClientMixin {
+public abstract class MinecraftMixin {
     @Shadow @Final public Options options;
 
     @WrapOperation(

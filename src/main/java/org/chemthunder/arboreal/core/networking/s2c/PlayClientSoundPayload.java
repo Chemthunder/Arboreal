@@ -4,6 +4,7 @@ import io.netty.buffer.ByteBuf;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
+import net.minecraft.core.Holder;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -33,7 +34,7 @@ public record PlayClientSoundPayload(SoundEvent event, float volume, float pitch
 
             soundManager.play(
                     SimpleSoundInstance.forUI(
-                            payload.event,
+                            Holder.direct(payload.event),
                             payload.pitch,
                             payload.volume
                     )

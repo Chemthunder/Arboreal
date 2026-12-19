@@ -4,7 +4,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import org.chemthunder.arboreal.api.core.Arboreal;
@@ -39,7 +38,7 @@ public abstract class HudRenderTask implements ArborealTask {
     /**
      * The actual method that provides what should be rendered.
      */
-    public abstract void render(GuiGraphicsExtractor graphicsExtractor, DeltaTracker tracker);
+    public abstract void render(GuiGraphicsExtractor graphicsExtractor);
 
     public void runMain() {}
 

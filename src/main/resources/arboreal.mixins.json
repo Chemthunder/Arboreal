@@ -3,7 +3,6 @@
   "package": "org.chemthunder.arboreal.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "ConsumableMixin",
     "EntityMixin",
     "ItemStackMixin",
     "LivingEntityMixin",

@@ -1,7 +1,6 @@
 package org.chemthunder.arboreal.api.item;
 
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
@@ -9,6 +8,4 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public interface CustomConsumeItem {
     ParticleOptions getConsumeParticleEffect(LivingEntity living);
-
-    SoundEvent getConsumeEatSound(LivingEntity living);
 }

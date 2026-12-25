@@ -31,6 +31,8 @@ public abstract class ItemStackMixin {
         if (stack.getItem() instanceof Tooltip tooltip) {
             tooltip.append(stack, context, display, player, tooltipFlag, builder);
         }
+
+        ItemCallbacks.INJECT_TOOLTIP.invoker().append(stack, context, display, player, tooltipFlag, builder);
     }
 
     @Inject(

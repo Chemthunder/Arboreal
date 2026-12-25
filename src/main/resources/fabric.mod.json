@@ -21,10 +21,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"org.chemthunder.arboreal.core.ArborealCore"
+			"xyz.chemthunder.arboreal.core.ArborealCore"
 		],
 		"client": [
-			"org.chemthunder.arboreal.core.ArborealCore"
+			"xyz.chemthunder.arboreal.core.ArborealCore"
 		]
 	},
 	"mixins": [

@@ -1,0 +1,33 @@
+package xyz.chemthunder.arboreal.core.networking.c2s;
+
+import io.netty.buffer.ByteBuf;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import xyz.chemthunder.arboreal.core.ArborealCore;
+import xyz.chemthunder.arboreal.core.index.AAttachmentTypes;
+
+/**
+ * @author Chemthunder
+ */
+public record SetRightClickDownPayload(boolean value) implements CustomPacketPayload {
+    public static final Type<SetRightClickDownPayload> TYPE = new Type<>(ArborealCore.id("set_rclick_down"));
+
+    public static final StreamCodec<ByteBuf, SetRightClickDownPayload> CODEC = StreamCodec.composite(
+            ByteBufCodecs.BOOL, SetRightClickDownPayload::value,
+            SetRightClickDownPayload::new
+    );
+
+    public Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
+    public static class Receiver implements ServerPlayNetworking.PlayPayloadHandler<SetRightClickDownPayload> {
+        public void receive(SetRightClickDownPayload payload, ServerPlayNetworking.Context context) {
+            ServerPlayer serverPlayer = context.player();
+            serverPlayer.setAttached(AAttachmentTypes.RIGHT_CLICK_DOWN, payload.value());
+        }
+    }
+}

@@ -7,10 +7,10 @@
   "environment": "*",
   "entrypoints": {
     "main": [
-      "org.chemthunder.arboreal_test.ArborealTest"
+      "xyz.chemthunder.arboreal_test.ArborealTest"
     ],
     "client": [
-      "org.chemthunder.arboreal_test.ArborealTestClient"
+      "xyz.chemthunder.arboreal_test.ArborealTestClient"
     ]
   }
 }
